@@ -1,14 +1,11 @@
 from datetime import datetime, timedelta
-from pathlib import Path
 
 import pandas as pd
 from ics import Calendar, DisplayAlarm, Event
 
-YEAR = 2025
+YEAR = datetime.now().year
 COLLECTION_START_TIME = "06:00"
 COLLECTION_END_TIME = "08:00"
-CONFIG_PATH = Path("data/muell_kalender_config.json")
-DEFAULT_CONTENT_TYPE = "application/pdf"
 ALARM_TEXT = "Müllabfuhr"
 ALARM_HOURS_BEFORE = 12
 
