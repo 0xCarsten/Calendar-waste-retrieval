@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+node_modules/
+
+# Virtual environments
+.venv
+.env
+
+# Logs and databases
+*.log
+*.sqlite3
+*.db
+# IDE and editor settings
+.vscode/
+.idea/
+
+# misc
+muell_kalender_config.json
+*.pdf
+*.xlsx
+*.csv
+*.ics

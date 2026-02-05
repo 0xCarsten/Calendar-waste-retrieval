@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waste-calendar"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "ics>=0.7.2",
+    "loguru>=0.7.3",
+    "pandas>=3.0.0",
+    "pdfplumber>=0.11.9",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.1",
+]
+
+[project.scripts]
+waste-calendar = "src.main:run"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+  "E",   #pycdestyle
+  "F",   #pyflakes
+  "B",   #bugbear
+  "C4",  #comprehensions
+  "PIE", #PIE
+  "UP",  #pyupgrade
+  "I",   #isort
+  "S",   #bandit
+]
+ignore = [
+  "E501", #let black do the formatting
+  "E721",
+  "C416",
+  "B905",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+
+[tool.ruff.lint.flake8-comprehensions]
+allow-dict-calls-with-keyword-arguments = true
+
+[tool.ruff.lint.per-file-ignores]
+# Allow assert in tests
+"tests/*" = ["S101"]
+
+
+[tool.pyright]
+reportMissingImports = false
+reportMissingTypeStubs = false
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+
+[tool.black]
+line-length = 120
+target-version = ['py310']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+  | examples
+)/
+'''
